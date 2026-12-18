@@ -22,6 +22,8 @@ in
     tree-sitter  # nvim-treesitter compiles its parsers with this
     # git push gate (no `init`, so no /no-mistakes skill for agents); run `no-mistakes daemon restart` after upgrades
     inputs.no-mistakes.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # native MCP servers for Claude Code (instead of running them in Docker)
+    github-mcp-server mcp-grafana
     # the font everything renders in
     nerd-fonts.hack
   ];
@@ -91,8 +93,6 @@ in
   home.file.".pi/agent/settings.json".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.pi/agent/settings.json";
 
-  home.file.".claude/settings.json".source =
-    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".codex/AGENTS.md".source =
