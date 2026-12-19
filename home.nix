@@ -57,7 +57,7 @@ in
       pull = "git pull";
       m = "git switch main";
       cc = "claude"; 
-      co = "codex --full-auto";
+      co = "codex --dangerously-bypass-approvals-and-sandbox";
       l  = "ls -F";
     };
   };

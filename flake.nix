@@ -18,9 +18,12 @@
 
   outputs = inputs@{ self, nix-darwin, nix-homebrew, home-manager, nixpkgs, ... }:
     let
-      # The one username line to change if this isn't your machine.
-      # bootstrap.sh offers to rewrite this for you if your macOS username differs.
-      user = "alefesilva";
+      # darwin-rebuild runs under sudo. Direct nix builds use the current account.
+      sudoUser = builtins.getEnv "SUDO_USER";
+      account = if sudoUser != "" then sudoUser else builtins.getEnv "USER";
+      user = if account == "" || account == "root"
+        then throw "Run ./rebuild.sh as your macOS user or build with --impure"
+        else account;
     in
     {
       darwinConfigurations."mac" = nix-darwin.lib.darwinSystem {
